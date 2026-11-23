@@ -1,11 +1,10 @@
 import json
 import os
 from scraper.royal_caribbean import scrape_cruise
-from scraper.google_flights import (
-    build_flight_search,
-    build_google_flights_url,
-    get_flight_price
+from flights.ignav_client import (
+    find_best_cruise_flight
 )
+
 # ---------------------------------
 # Load cruise URLs from JSON file
 # ---------------------------------
@@ -22,23 +21,27 @@ for url in urls:
     cruises.append(
         scrape_cruise(url)
     )
+
+for cruise in cruises:
+    print(cruise["port"])
+
 print("\nCruise Comparison\n")
 
 results=[]
 for cruise in cruises:
 
-    # Build flight search data
-    flight_info = build_flight_search(cruise)
-
-    # Get flight price
-    flight_price = get_flight_price(
-        flight_info
+    best_flight = find_best_cruise_flight(
+        cruise
     )
+
+    if best_flight is None:
+        continue
 
     flight_price = (
-            flight_price *
-            cruise["traveler_count"]
+        best_flight["flight"]["price"]["amount"]
+        * cruise["traveler_count"]
     )
+    flight_url = ""
 
     # get cost per night
     cost_per_night = (
@@ -51,9 +54,7 @@ for cruise in cruises:
         flight_price
     )
 
-    flight_url = build_google_flights_url(
-        flight_info
-    )
+
 
     results.append({
         "ship": cruise["ship"],
@@ -76,16 +77,13 @@ for cruise in cruises:
     print(f"Price: ${cruise['trip_total']:.2f}")
     print(f"Nights: {cruise['nights']}")
     print(f"Cost/Night: ${cost_per_night:.2f}")
-
-    print(f"Fly From: {flight_info['home_airport']}")
-    print(f"Fly To: {flight_info['arrival_airport']}")
-    print(f"Depart: {flight_info['departure_date']}")
-    print(f"Return: {flight_info['return_date']}")
-
     print(
-        f"Flight URL: "
-        f"{build_google_flights_url(flight_info)}"
-    )
+        f"Fly From: "
+        f"{best_flight['home_airport']}")
+    print(
+        f"Fly To: "
+        f"{best_flight['destination_airport']}")
+
 
     print(f"Flight Price: ${flight_price}")
     print(
