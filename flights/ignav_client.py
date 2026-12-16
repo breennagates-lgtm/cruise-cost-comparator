@@ -132,6 +132,9 @@ if __name__ == "__main__":
         print("No valid flights found")
 
     else:
+        import json
+
+        print(json.dumps(best_flight, indent=4))
         print(
             "Home Airport:",
             best_flight["home_airport"]

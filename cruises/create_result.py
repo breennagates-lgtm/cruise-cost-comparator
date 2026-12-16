@@ -29,6 +29,7 @@ def create_result(
         "departure": cruise["departure_date"],
         "return": cruise["return_date"],
         "flight_url": flight_url,
+        "flight_details": best_flight,
         "cruise_url": cruise["url"],
         "cost_per_night": cost_per_night
     }
