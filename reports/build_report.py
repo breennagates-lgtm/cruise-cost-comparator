@@ -168,8 +168,8 @@ summary {
     <th>Rank</th>
     <th>Ship</th>
     <th>Cruise</th>
-    <th>Departure</th>
-    <th>Return</th>
+    <th>Cruise Departure</th>
+    <th>Cruise Return</th>
     <th>Nights</th>
     <th>Cost/Night</th>
     <th>Cruise Price</th>

@@ -1,5 +1,7 @@
 from flights.ignav_client import search_flights
-from flights.airport_mapper import PORT_TO_AIRPORTS
+from flights.airport_mapper import (PORT_TO_AIRPORTS)
+from flights.flight_filters import (under_max_duration, after_noon,same_day_return,arrives_day_before)
+from datetime import timedelta
 
 HOME_AIRPORTS = [
     "MKE",
@@ -15,12 +17,10 @@ def lookup_flight(cruise):
     ]
 
     departure_date = str(
-        cruise["departure_date"]
+        cruise["departure_date"] - timedelta(days=1)
     )
 
-    return_date = str(
-        cruise["return_date"]
-    )
+    return_date = str(cruise["return_date"])
 
     valid_flights = []
 
@@ -40,16 +40,27 @@ def lookup_flight(cruise):
             if len(flight["itineraries"]) == 0:
                 continue
 
-            itinerary = flight["itineraries"][0]
+            for itinerary in flight["itineraries"]:
+                if not arrives_day_before(itinerary, cruise):
+                    continue
 
-            price = itinerary["price"]["amount"]
+                if not under_max_duration(itinerary):
+                    continue
 
-            valid_flights.append({
-                "flight": itinerary,
-                "home_airport": home_airport,
-                "destination_airport": destination_airport,
-                "price": price
-            })
+                if not after_noon(itinerary):
+                    continue
+
+                if not same_day_return(itinerary):
+                    continue
+
+                price = itinerary["price"]["amount"]
+
+                valid_flights.append({
+                    "flight": itinerary,
+                    "home_airport": home_airport,
+                    "destination_airport": destination_airport,
+                    "price": price
+                })
 
     if len(valid_flights) == 0:
         return None
