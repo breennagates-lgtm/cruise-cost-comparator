@@ -235,4 +235,3 @@ summary {
     print("Opening report...")
     print(os.path.abspath("cruise_report.html"))
 
-    os.startfile("cruise_report.html")

@@ -12,7 +12,7 @@ def load_cruises():
 
     cruises = []
 
-    for url in urls[-1:]:
+    for url in urls:
         cruises.append(
             scrape_cruise(url)
         )
