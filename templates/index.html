@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cruise Cost Comparator</title>
+</head>
+
+<body>
+
+    <h1>Cruise Cost Comparator</h1>
+
+    <p>Welcome to my cruise comparison website!</p>
+
+    <h2>Add a Cruise</h2>
+
+    <form action="/add-cruise" method="POST">
+
+        <label for="cruise_url">Cruise URL:</label>
+
+        <input
+            type="url"
+            id="cruise_url"
+            name="cruise_url"
+            required
+        >
+
+        <button type="submit">
+            Add Cruise
+        </button>
+
+    </form>
+
+    <h2>Saved Cruises</h2>
+
+    {% if cruises %}
+
+        <ul>
+
+            {% for cruise in cruises %}
+
+                <li>
+                    <a href="{{ cruise }}" target="_blank" rel="noopener noreferrer">
+                        {{ cruise }}
+                    </a>
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% else %}
+
+        <p>No cruises have been added yet.</p>
+
+    {% endif %}
+<h2>Cruise Comparisons</h2>
+
+<p>View your latest cruise and flight cost comparisons.</p>
+
+<a href="{{ url_for('view_report') }}">
+    <button type="button">
+        View Cruise Comparisons
+    </button>
+</a>
+</body>
+</html>
