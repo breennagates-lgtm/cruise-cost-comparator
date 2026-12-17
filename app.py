@@ -1,5 +1,5 @@
 from pathlib import Path
-from flask import Flask
+from flask import Flask, flash
 import json
 from urllib.parse import urlparse
 from flask import request, redirect, url_for
@@ -12,7 +12,7 @@ from reports.build_report import build_report
 
 
 app = Flask(__name__)
-
+app.secret_key = "cruise-comparator-local"
 
 @app.route("/")
 def home():
@@ -27,7 +27,25 @@ def home():
 
     with open(report_path, "r", encoding="utf-8") as file:
         html = file.read()
+    from flask import get_flashed_messages
 
+    messages = get_flashed_messages()
+
+    message_html = ""
+
+    for message in messages:
+        message_html += f"""
+        <div style="
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ffeeba;
+        ">
+            {message}
+        </div>
+        """
     add_cruise_form = """
     <div style="margin-bottom: 25px;">
 
@@ -150,7 +168,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     html = html.replace(
         "<body>",
-        "<body>" + add_cruise_form,
+        "<body>" + message_html + add_cruise_form,
         1
     )
 
@@ -185,7 +203,7 @@ def add_cruise():
 
     # Prevent duplicate cruises
     if new_url in urls:
-        print("Cruise already exists.")
+        flash("This cruise is already in your comparison list.")
         return redirect(url_for("home"))
 
     # Load existing comparison results
@@ -197,6 +215,16 @@ def add_cruise():
     # Scrape ONLY the new cruise
     try:
         cruise = scrape_cruise(new_url)
+
+        # Check whether this sailing already exists
+        for existing in results:
+            if (
+                    existing["ship"] == cruise["ship"]
+                    and existing["departure"] == str(cruise["departure_date"])
+                    and existing["return"] == str(cruise["return_date"])
+            ):
+                flash("This cruise sailing is already in your comparison list.")
+                return redirect(url_for("home"))
 
         # Search flights ONLY for the new cruise
         best_flight = lookup_flight(cruise)

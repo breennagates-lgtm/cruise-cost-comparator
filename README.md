@@ -222,8 +222,14 @@ help users evaluate cruise vacation options.
 
 ## Screenshots
 
-Screenshots of the web interface and comparison results
-will be added here.
+## Screenshots
+
+### Cruise Comparison Dashboard
+
+The dashboard displays saved cruises ranked by total vacation cost,
+including cruise fares, airfare, and cost per night.
+
+![Cruise Comparison Dashboard](screenshots/cruise_comparison.png)
 
 ## Current Limitations
 

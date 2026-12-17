@@ -168,13 +168,14 @@ summary {
     <th>Rank</th>
     <th>Ship</th>
     <th>Cruise</th>
+    <th>Departure Port</th>
     <th>Cruise Departure</th>
     <th>Cruise Return</th>
     <th>Nights</th>
-    <th>Cost/Night</th>
     <th>Cruise Price</th>
     <th>Flight Price</th>
     <th>Total Cost</th>
+    <th>Cost/Night</th>
     <th>Cruise</th>
     <th>Flights</th>
     <th>Remove</th>
@@ -194,13 +195,14 @@ summary {
     <td>{rank}</td>
     <td>{escape(str(result['ship']))}</td>
     <td>{escape(str(result['cruise']))}</td>
+    <td>{escape(str(result.get('port', 'Unknown')))}</td>
     <td>{result['departure']}</td>
     <td>{result['return']}</td>
     <td>{result['nights']}</td>
-    <td>${result['cost_per_night']:,.2f}</td>
-    <td>${result['cruise_price']:,.2f}</td>
+   <td>${result['cruise_price']:,.2f}</td>
     <td>${result['flight_price']:,.2f}</td>
     <td>${result['total_cost']:,.2f}</td>
+    <td>${result['cost_per_night']:,.2f}</td>
 
     <td>
         <a href="{escape(str(result['cruise_url']), quote=True)}"

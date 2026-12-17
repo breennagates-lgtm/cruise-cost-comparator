@@ -10,9 +10,8 @@ def create_result(
     flight_url = ""
 
     cost_per_night = (
-        cruise["trip_total"]
-        / cruise["nights"]
-    )
+                             cruise["trip_total"] + flight_price
+                     ) / cruise["nights"]
 
     total_trip_cost = (
         cruise["trip_total"]
@@ -22,6 +21,7 @@ def create_result(
     return {
         "ship": cruise["ship"],
         "cruise": cruise["cruise_name"],
+        "port": cruise["port"],
         "nights": cruise["nights"],
         "cruise_price": cruise["trip_total"],
         "flight_price": flight_price,

@@ -30,8 +30,8 @@ PORT_TO_AIRPORTS = {
     "Cape Liberty (New York), New Jersey": ["EWR", "LGA", "JFK"],
 
     # Massachusetts
-    "Boston, Massachusetts": ["BOS"]
+    "Boston, Massachusetts": ["BOS"],
 
-# Maryland
-"Baltimore, Maryland": ["BWI"],
+    # Maryland
+    "Baltimore, Maryland": ["BWI"],
 }
