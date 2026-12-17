@@ -177,6 +177,7 @@ summary {
     <th>Total Cost</th>
     <th>Cruise</th>
     <th>Flights</th>
+    <th>Remove</th>
 </tr>
 """
 
@@ -214,6 +215,29 @@ summary {
             <summary>Flight Details</summary>
             {flight_details}
         </details>
+    </td>
+
+    <td>
+        <form action="/remove-cruise" method="POST"
+              onsubmit="return confirm('Remove this cruise?');">
+
+            <input
+                type="hidden"
+                name="cruise_url"
+                value="{escape(str(result['cruise_url']), quote=True)}"
+            >
+
+            <button type="submit"
+                style="background: #cc3333;
+                       color: white;
+                       border: none;
+                       padding: 8px 12px;
+                       cursor: pointer;
+                       border-radius: 4px;">
+                Remove
+            </button>
+
+        </form>
     </td>
 </tr>
 """

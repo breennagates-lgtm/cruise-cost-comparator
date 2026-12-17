@@ -25,7 +25,7 @@ def scrape_cruise(url):
         port = page.locator(
             '[data-testid="itinerary-summary-port"]'
         ).first.text_content()
-
+        print(f"Scraped port: {repr(port)}")
 
     #find ship name in the summary drawer
         ship = page.locator(

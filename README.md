@@ -1,178 +1,273 @@
-Cruise Cost Comparator
+# Cruise Cost Comparator
 
-A Python application that compares Royal Caribbean cruise vacations by combining:
+A Python web application that compares Royal Caribbean cruise vacations
+by combining cruise fares and airfare to estimate the total cost of a trip.
 
-- Cruise fare
-- Airfare from your home airport
-- Total trip cost
-- Cost per night
+The application allows users to save cruises, refresh pricing information,
+and compare vacation options through a Flask web interface.
 
-The tool automatically scrapes cruise information from Royal Caribbean booking URLs, finds flights through Google Flights, and generates an HTML comparison report.
+## Features
 
-==================================================
-FEATURES
-==================================================
+### Cruise Management
+- Add Royal Caribbean cruises using booking URLs
+- Remove cruises from the saved list
+- Refresh cruise information and pricing
+- Manage cruises through a web interface
+- Store cruise URLs and information in JSON files
 
-✓ Scrapes cruise details directly from Royal Caribbean booking URLs
-✓ Calculates cruise price, flight price, total vacation cost, and cost per night
-✓ Supports multiple cruises
-✓ Stores cruise URLs in a JSON configuration file
-✓ Automatically sorts cruises by total trip cost
-✓ Generates an HTML comparison report
-✓ Provides direct links to Royal Caribbean cruise pages and Google Flights
-✓ Highlights the cheapest overall option
-✓ Filters return flights to departures at 12:00 PM or later
-✓ Selects the cheapest qualifying afternoon return flight
+### Cruise Information
+Uses Playwright to retrieve information from Royal Caribbean, including:
 
-==================================================
-PROJECT STRUCTURE
-==================================================
+- Cruise name
+- Ship name
+- Departure port
+- Departure and return dates
+- Number of nights
+- Number of travelers
+- Total cruise price
 
-cruise_cost_comparator/
+### Flight Searches
+- Retrieves flight information using the Ignav Flight API
+- Searches flights from multiple home airports:
+  - Milwaukee (MKE)
+  - Appleton (ATW)
+  - Chicago O'Hare (ORD)
+  - Chicago Midway (MDW)
+- Maps cruise departure ports to nearby airports
+- Filters return flights to departures at 12:00 PM or later
+- Selects the cheapest qualifying flight itinerary
+
+### Cost Comparison
+- Combines cruise and airfare prices
+- Calculates estimated total vacation cost
+- Calculates cost per night
+- Generates an HTML comparison report
+- Helps identify more affordable cruise vacations
+
+## Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Application logic and data processing |
+| Flask | Web application framework |
+| Playwright | Browser automation and cruise data scraping |
+| Ignav API | Flight price searches |
+| HTML | Web interface and reports |
+| CSS | Web interface styling |
+| JSON | Cruise data storage |
+
+## Project Structure
+
+cruise-cost-comparator/
 │
+├── app.py
 ├── main.py
 ├── add_cruise.py
 ├── remove_cruise.py
-├── cruise_report.html
+├── refresh_all_flights.py
+│
+├── cruises/
+│   ├── create_result.py
+│   └── load_cruises.py
 │
 ├── data/
 │   ├── cruise_urls.json
-│   └── cruises.json
+│   ├── cruises.json
+│   └── comparison_results.json
+│
+├── flights/
+│   ├── airport_mapper.py
+│   ├── find_best_cruise_flight.py
+│   ├── flight_filters.py
+│   ├── home_airports.py
+│   ├── ignav_client.py
+│   └── lookup_flight.py
+│
+├── models/
+│   └── cruise.py
+│
+├── reports/
+│   └── build_report.py
 │
 ├── scraper/
-│   ├── royal_caribbean.py
-│   └── google_flights.py
+│   └── royal_caribbean.py
 │
-└── .venv/
+├── templates/
+│   └── index.html
+│
+├── tests/
+│   ├── test_playwright.py
+│   └── test_royal_caribbean.py
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
 
-==================================================
-REQUIREMENTS
-==================================================
+## Installation
 
-Python 3.11+
+### 1. Clone the Repository
 
-Install dependencies:
+```bash
+git clone <repository-url>
+cd cruise-cost-comparator
+```
 
-pip install playwright
+### 2. Create a Virtual Environment
 
-Install Playwright browser:
+```bash
+python -m venv .venv
+```
 
+Activate the virtual environment.
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Mac/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Install Playwright Chromium
+
+```bash
 playwright install chromium
+```
 
-==================================================
-CONFIGURATION
-==================================================
+### 5. Configure the Flight API
 
-Cruises are stored in:
+The application uses the Ignav API to retrieve flight information.
 
-data/cruise_urls.json
+Create a `.env` file in the project directory and configure
+the required API credentials.
 
-Example:
+API credentials should never be committed to GitHub.
 
-[
-    "https://www.royalcaribbean.com/checkout/summary?...",
-    "https://www.royalcaribbean.com/checkout/summary?..."
-]
+## Running the Application
 
-==================================================
-ADDING A CRUISE
-==================================================
+Start the Flask application:
 
-Run:
+```bash
+python app.py
+```
 
-python add_cruise.py
+Open the local URL displayed in the terminal.
 
-Paste a Royal Caribbean URL when prompted.
+The web interface allows you to:
 
-==================================================
-REMOVING A CRUISE
-==================================================
+1. Add a Royal Caribbean cruise URL.
+2. View saved cruises.
+3. Remove cruises.
+4. Refresh cruise information.
+5. Compare cruise and airfare costs.
 
-Run:
+## How It Works
 
-python remove_cruise.py
+### Step 1: Add a Cruise
 
-Select the number corresponding to the cruise URL you want removed.
+The user enters a Royal Caribbean booking URL.
 
-==================================================
-GENERATING A COMPARISON REPORT
-==================================================
+The application saves the URL for future comparisons.
 
-Run:
+### Step 2: Retrieve Cruise Information
 
-python main.py
+Playwright opens the Royal Caribbean booking page and
+extracts cruise details, including dates, departure port,
+ship name, and pricing.
 
-The program will:
+### Step 3: Find Nearby Airports
 
-1. Load all cruise URLs
-2. Scrape cruise details
-3. Search Google Flights
-4. Calculate airfare
-5. Calculate total trip cost
-6. Generate an HTML report
+The airport mapper identifies airports near the cruise's
+departure port.
 
-==================================================
-REPORT INFORMATION
-==================================================
+For example:
 
-- Rank
-- Ship
-- Cruise
-- Departure Date
-- Return Date
-- Nights
-- Cost Per Night
-- Cruise Price
-- Flight Price
-- Total Cost
-- Cruise Link
-- Flight Link
+Miami, Florida → MIA, FLL
 
-==================================================
-FLIGHT SELECTION RULES
-==================================================
+Galveston, Texas → HOU, IAH
 
-1. Searches Google Flights
-2. Selects the recommended outbound flight
-3. Opens additional return flight options
-4. Filters out morning return flights
-5. Keeps flights departing at 12:00 PM or later
-6. Selects the cheapest qualifying return option
-7. Uses the resulting itinerary price for trip calculations
+Cape Liberty (New York), New Jersey → EWR, LGA, JFK
 
-==================================================
-OUTPUT FILES
-==================================================
+### Step 4: Search Flights
 
-data/cruises.json
-    Contains scraped cruise information.
+The application searches for airfare using the Ignav API.
 
-cruise_report.html
-    Contains the comparison report.
+Flight searches consider multiple home airports and
+destination airports.
 
-==================================================
-CURRENT LIMITATIONS
-==================================================
+Return flights departing before noon are excluded.
 
-- Designed specifically for Royal Caribbean booking URLs
-- Assumes departure airport is configured in the flight scraper
-- Depends on Google Flights page structure
-- Uses browser automation and may require updates if website layouts change
+### Step 5: Calculate Vacation Costs
 
-==================================================
-FUTURE ENHANCEMENTS
-==================================================
+The application combines cruise pricing and airfare to
+estimate the total vacation cost.
 
-- Save selected flight times
-- Display return flight departure times in report
-- Savings vs. cheapest cruise column
-- Additional cruise lines
-- Automatic browser opening improvements
-- Cruise history tracking
-- Better URL management interface
+Cost per night is calculated using the trip total and
+the number of cruise nights.
 
-==================================================
-AUTHOR
-==================================================
+### Step 6: Display Results
 
-Created by BreEnna Beth Gates as a personal cruise vacation comparison tool for evaluating the true cost of competing cruise options.
+The application generates an HTML comparison report to
+help users evaluate cruise vacation options.
+
+## Screenshots
+
+Screenshots of the web interface and comparison results
+will be added here.
+
+## Current Limitations
+
+- Supports Royal Caribbean booking URLs
+- Cruise scraping depends on Royal Caribbean's website structure
+- Flight availability and pricing depend on the Ignav API
+- Airport mappings are limited to configured departure ports
+- Prices may change between searches
+- Flight searches can take time when comparing multiple airports
+- Ground transportation costs are not currently included
+
+## Future Improvements
+
+- Expand supported cruise departure ports
+- Improve flight search performance
+- Enhance the web interface
+- Add cruise price history tracking
+- Include ground transportation estimates
+- Support additional cruise lines
+
+## Project Background
+
+This project began as a personal tool to compare the true
+cost of cruise vacations.
+
+Rather than comparing cruise fares alone, the goal was to
+include airfare and identify which vacation options offered
+the best overall value.
+
+The project has evolved from a Python script that generated
+HTML reports into a Flask web application with cruise
+management, automated data collection, flight searches,
+and cost comparisons.
+
+It also serves as a practical project for developing skills
+in Python programming, API integration, browser automation,
+data processing, and web application development.
+
+## Author
+
+**BreEnna Beth Gates**
+
+Computer Science Student  
+University of Wisconsin–Milwaukee
+
+Created as a personal programming project and portfolio
+application.

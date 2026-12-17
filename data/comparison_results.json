@@ -1,0 +1,412 @@
+[
+    {
+        "ship": "Serenade of the Seas",
+        "cruise": "4 night catalina & ensenada cruise",
+        "nights": 4,
+        "cruise_price": 526.56,
+        "flight_price": 474.0,
+        "total_cost": 1000.56,
+        "departure": "2027-01-10",
+        "return": "2027-01-14",
+        "flight_url": "",
+        "flight_details": {
+            "flight": {
+                "price": {
+                    "amount": 237.0,
+                    "currency": "USD",
+                    "status": "verified"
+                },
+                "outbound": {
+                    "carrier": "Alaska",
+                    "duration_minutes": 279,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "AS",
+                            "flight_number": "297",
+                            "operating_carrier_name": "Alaska",
+                            "departure_airport": "ORD",
+                            "departure_time_local": "2027-01-09T08:40:00",
+                            "departure_timezone": "America/Chicago",
+                            "departure_time_utc": "2027-01-09T14:40:00Z",
+                            "arrival_airport": "SAN",
+                            "arrival_time_local": "2027-01-09T11:19:00",
+                            "arrival_timezone": "America/Los_Angeles",
+                            "arrival_time_utc": "2027-01-09T19:19:00Z",
+                            "duration_minutes": 279,
+                            "aircraft": "Boeing 737"
+                        }
+                    ]
+                },
+                "inbound": {
+                    "carrier": "Alaska",
+                    "duration_minutes": 253,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "AS",
+                            "flight_number": "1493",
+                            "operating_carrier_name": "Alaska",
+                            "departure_airport": "SAN",
+                            "departure_time_local": "2027-01-14T17:46:00",
+                            "departure_timezone": "America/Los_Angeles",
+                            "departure_time_utc": "2027-01-15T01:46:00Z",
+                            "arrival_airport": "ORD",
+                            "arrival_time_local": "2027-01-14T23:59:00",
+                            "arrival_timezone": "America/Chicago",
+                            "arrival_time_utc": "2027-01-15T05:59:00Z",
+                            "duration_minutes": 253,
+                            "aircraft": "Boeing 737"
+                        }
+                    ]
+                },
+                "cabin_class": "economy",
+                "has_mixed_carriers": false,
+                "ignav_id": "b93dfa6b005c0710664063b8bc1cd515"
+            },
+            "home_airport": "ORD",
+            "destination_airport": "SAN",
+            "price": 237.0
+        },
+        "cruise_url": "https://www.royalcaribbean.com/checkout/summary?groupId=SR04SAN-3051025153&sailDate=2027-01-10&shipCode=SR&packageCode=SR04X058&destinationCode=MEXCO&selectedCurrencyCode=USD&country=USA&cabinClassType=INTERIOR&roomIndex=0&r0a=2&r0c=0&r0b=n&r0r=n&r0s=n&r0q=n&r0t=n&r0d=INTERIOR&r0D=y&rgVisited=true&r0C=y&r0e=ZI&r0L=y&r0f=ZI&r0g=BESTRATE&r0h=n&r0m=y&r0A=526.56&r0p=3",
+        "cost_per_night": 131.64
+    },
+    {
+        "ship": "Brilliance of the Seas",
+        "cruise": "3 night key west & bahamas cruise",
+        "nights": 3,
+        "cruise_price": 595.42,
+        "flight_price": 543.92,
+        "total_cost": 1139.34,
+        "departure": "2027-01-15",
+        "return": "2027-01-18",
+        "flight_url": "",
+        "flight_details": {
+            "flight": {
+                "price": {
+                    "amount": 271.96,
+                    "currency": "USD",
+                    "status": "verified"
+                },
+                "outbound": {
+                    "carrier": "Frontier Airlines",
+                    "duration_minutes": 416,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "2198",
+                            "operating_carrier_name": "Frontier",
+                            "departure_airport": "ORD",
+                            "departure_time_local": "2027-01-14T13:24:00",
+                            "departure_timezone": "America/Chicago",
+                            "departure_time_utc": "2027-01-14T19:24:00Z",
+                            "arrival_airport": "ATL",
+                            "arrival_time_local": "2027-01-14T16:46:00",
+                            "arrival_timezone": "America/New_York",
+                            "arrival_time_utc": "2027-01-14T21:46:00Z",
+                            "duration_minutes": 142,
+                            "aircraft": "Airbus A321"
+                        },
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "2484",
+                            "operating_carrier_name": "Frontier",
+                            "departure_airport": "ATL",
+                            "departure_time_local": "2027-01-14T19:14:00",
+                            "departure_timezone": "America/New_York",
+                            "departure_time_utc": "2027-01-15T00:14:00Z",
+                            "arrival_airport": "MIA",
+                            "arrival_time_local": "2027-01-14T21:20:00",
+                            "arrival_timezone": "America/New_York",
+                            "arrival_time_utc": "2027-01-15T02:20:00Z",
+                            "duration_minutes": 126,
+                            "aircraft": "Airbus A321neo"
+                        }
+                    ]
+                },
+                "inbound": {
+                    "carrier": "Frontier Airlines",
+                    "duration_minutes": 455,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "2135",
+                            "operating_carrier_name": "Frontier",
+                            "departure_airport": "MIA",
+                            "departure_time_local": "2027-01-18T14:06:00",
+                            "departure_timezone": "America/New_York",
+                            "departure_time_utc": "2027-01-18T19:06:00Z",
+                            "arrival_airport": "DFW",
+                            "arrival_time_local": "2027-01-18T16:45:00",
+                            "arrival_timezone": "America/Chicago",
+                            "arrival_time_utc": "2027-01-18T22:45:00Z",
+                            "duration_minutes": 219,
+                            "aircraft": "Airbus A321"
+                        },
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "4504",
+                            "operating_carrier_name": "Frontier",
+                            "departure_airport": "DFW",
+                            "departure_time_local": "2027-01-18T18:05:00",
+                            "departure_timezone": "America/Chicago",
+                            "departure_time_utc": "2027-01-19T00:05:00Z",
+                            "arrival_airport": "ORD",
+                            "arrival_time_local": "2027-01-18T20:41:00",
+                            "arrival_timezone": "America/Chicago",
+                            "arrival_time_utc": "2027-01-19T02:41:00Z",
+                            "duration_minutes": 156,
+                            "aircraft": "Airbus A321"
+                        }
+                    ]
+                },
+                "cabin_class": "economy",
+                "has_mixed_carriers": false,
+                "ignav_id": "ec25c0a34b34b72f8a2d055ed800399c"
+            },
+            "home_airport": "ORD",
+            "destination_airport": "MIA",
+            "price": 271.96
+        },
+        "cruise_url": "https://www.royalcaribbean.com/checkout/summary?groupId=BR03FLL-247689179&sailDate=2027-01-15&shipCode=BR&packageCode=BR3BH235&destinationCode=BAHAM&selectedCurrencyCode=USD&country=USA&cabinClassType=INTERIOR&_gl=1*4ubjl9*_up*MQ..&gclid=9036df34c53e18381fa1b410cd9f74ce&gclsrc=3p.ds&roomIndex=0&r0a=2&r0c=0&r0b=n&r0r=n&r0s=n&r0q=n&r0t=n&r0d=INTERIOR&r0D=y&rgVisited=true&r0C=y&r0e=ZI&r0L=y&r0f=ZI&r0g=BESTRATE&r0h=n&r0A=595.42&r0p=3",
+        "cost_per_night": 198.47333333333333
+    },
+    {
+        "ship": "Voyager of the Seas",
+        "cruise": "7 night cabo, vallarta & mazatlan",
+        "nights": 7,
+        "cruise_price": 1057.26,
+        "flight_price": 596.68,
+        "total_cost": 1653.94,
+        "departure": "2027-01-08",
+        "return": "2027-01-15",
+        "flight_url": "",
+        "flight_details": {
+            "flight": {
+                "price": {
+                    "amount": 298.34,
+                    "currency": "USD",
+                    "status": "verified"
+                },
+                "outbound": {
+                    "carrier": "Frontier Airlines",
+                    "duration_minutes": 428,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "3171",
+                            "operating_carrier_name": null,
+                            "departure_airport": "ORD",
+                            "departure_time_local": "2027-01-07T06:10:00",
+                            "departure_timezone": "America/Chicago",
+                            "departure_time_utc": "2027-01-07T12:10:00Z",
+                            "arrival_airport": "DEN",
+                            "arrival_time_local": "2027-01-07T08:10:00",
+                            "arrival_timezone": "America/Denver",
+                            "arrival_time_utc": "2027-01-07T15:10:00Z",
+                            "duration_minutes": 180,
+                            "aircraft": null
+                        },
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "2797",
+                            "operating_carrier_name": null,
+                            "departure_airport": "DEN",
+                            "departure_time_local": "2027-01-07T09:40:00",
+                            "departure_timezone": "America/Denver",
+                            "departure_time_utc": "2027-01-07T16:40:00Z",
+                            "arrival_airport": "LAX",
+                            "arrival_time_local": "2027-01-07T11:18:00",
+                            "arrival_timezone": "America/Los_Angeles",
+                            "arrival_time_utc": "2027-01-07T19:18:00Z",
+                            "duration_minutes": 158,
+                            "aircraft": null
+                        }
+                    ]
+                },
+                "inbound": {
+                    "carrier": "Frontier Airlines",
+                    "duration_minutes": 358,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "1062",
+                            "operating_carrier_name": null,
+                            "departure_airport": "LAX",
+                            "departure_time_local": "2027-01-15T12:16:00",
+                            "departure_timezone": "America/Los_Angeles",
+                            "departure_time_utc": "2027-01-15T20:16:00Z",
+                            "arrival_airport": "PHX",
+                            "arrival_time_local": "2027-01-15T14:50:00",
+                            "arrival_timezone": "America/Phoenix",
+                            "arrival_time_utc": "2027-01-15T21:50:00Z",
+                            "duration_minutes": 94,
+                            "aircraft": null
+                        },
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "1828",
+                            "operating_carrier_name": null,
+                            "departure_airport": "PHX",
+                            "departure_time_local": "2027-01-15T15:42:00",
+                            "departure_timezone": "America/Phoenix",
+                            "departure_time_utc": "2027-01-15T22:42:00Z",
+                            "arrival_airport": "ORD",
+                            "arrival_time_local": "2027-01-15T20:14:00",
+                            "arrival_timezone": "America/Chicago",
+                            "arrival_time_utc": "2027-01-16T02:14:00Z",
+                            "duration_minutes": 212,
+                            "aircraft": null
+                        }
+                    ]
+                },
+                "cabin_class": "economy",
+                "has_mixed_carriers": false,
+                "ignav_id": "a42de2590e25443846d5287b81aaea02"
+            },
+            "home_airport": "ORD",
+            "destination_airport": "LAX",
+            "price": 298.34
+        },
+        "cruise_url": "https://www.royalcaribbean.com/checkout/summary?groupId=VY07LAX-1182818524&sailDate=2027-01-08&shipCode=VY&packageCode=VY07X079&destinationCode=MEXCO&selectedCurrencyCode=USD&country=USA&cabinClassType=INTERIOR&roomIndex=0&r0a=2&r0c=0&r0b=n&r0r=n&r0s=n&r0q=n&r0t=n&r0d=INTERIOR&r0D=y&rgVisited=true&r0C=y&r0e=ZI&r0L=y&r0f=ZI&r0g=BESTRATE&r0h=n&r0m=y&r0A=1057.26&r0p=3",
+        "cost_per_night": 151.03714285714287
+    },
+    {
+        "ship": "Liberty of the Seas",
+        "cruise": "5 night western caribbean getaway cruise",
+        "nights": 5,
+        "cruise_price": 1467.88,
+        "flight_price": 435.92,
+        "total_cost": 1903.8000000000002,
+        "departure": "2027-01-09",
+        "return": "2027-01-14",
+        "flight_url": "",
+        "flight_details": {
+            "flight": {
+                "price": {
+                    "amount": 217.96,
+                    "currency": "USD",
+                    "status": "verified"
+                },
+                "outbound": {
+                    "carrier": "Frontier Airlines",
+                    "duration_minutes": 189,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "3135",
+                            "operating_carrier_name": "Frontier",
+                            "departure_airport": "ORD",
+                            "departure_time_local": "2027-01-08T16:34:00",
+                            "departure_timezone": "America/Chicago",
+                            "departure_time_utc": "2027-01-08T22:34:00Z",
+                            "arrival_airport": "IAH",
+                            "arrival_time_local": "2027-01-08T19:43:00",
+                            "arrival_timezone": "America/Chicago",
+                            "arrival_time_utc": "2027-01-09T01:43:00Z",
+                            "duration_minutes": 189,
+                            "aircraft": "Airbus A321neo"
+                        }
+                    ]
+                },
+                "inbound": {
+                    "carrier": "Frontier Airlines",
+                    "duration_minutes": 169,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "3136",
+                            "operating_carrier_name": "Frontier",
+                            "departure_airport": "IAH",
+                            "departure_time_local": "2027-01-14T21:10:00",
+                            "departure_timezone": "America/Chicago",
+                            "departure_time_utc": "2027-01-15T03:10:00Z",
+                            "arrival_airport": "ORD",
+                            "arrival_time_local": "2027-01-14T23:59:00",
+                            "arrival_timezone": "America/Chicago",
+                            "arrival_time_utc": "2027-01-15T05:59:00Z",
+                            "duration_minutes": 169,
+                            "aircraft": "Airbus A321neo"
+                        }
+                    ]
+                },
+                "cabin_class": "economy",
+                "has_mixed_carriers": false,
+                "ignav_id": "06a88a1a7ed355884fac7c1b79d58da6"
+            },
+            "home_airport": "ORD",
+            "destination_airport": "IAH",
+            "price": 217.96
+        },
+        "cruise_url": "https://www.royalcaribbean.com/checkout/summary?groupId=LB05GAL-2956042566&sailDate=2027-01-09&shipCode=LB&packageCode=LB05W648&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA&cabinClassType=OUTSIDE&roomIndex=0&r0a=2&r0c=0&r0b=n&r0r=n&r0s=n&r0q=n&r0t=n&r0d=OUTSIDE&r0D=y&rgVisited=true&r0e=N&r0f=3N&r0L=n&r0J=n&r0g=BESTRATE&r0h=n&r0j=3542&r0w=3&r0B=03&r0x=FW&r0y=2f76ced7-26dc-4133-b2b6-36bdff4a010c&r0C=y&r0E=%23F9EE49&r0m=y&r0A=1467.88&r0p=3",
+        "cost_per_night": 293.576
+    },
+    {
+        "ship": "Liberty of the Seas",
+        "cruise": "5 night western caribbean getaway cruise",
+        "nights": 5,
+        "cruise_price": 1467.88,
+        "flight_price": 435.92,
+        "total_cost": 1903.8000000000002,
+        "departure": "2027-01-09",
+        "return": "2027-01-14",
+        "flight_url": "",
+        "flight_details": {
+            "flight": {
+                "price": {
+                    "amount": 217.96,
+                    "currency": "USD",
+                    "status": "verified"
+                },
+                "outbound": {
+                    "carrier": "Frontier Airlines",
+                    "duration_minutes": 189,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "3135",
+                            "operating_carrier_name": "Frontier",
+                            "departure_airport": "ORD",
+                            "departure_time_local": "2027-01-08T16:34:00",
+                            "departure_timezone": "America/Chicago",
+                            "departure_time_utc": "2027-01-08T22:34:00Z",
+                            "arrival_airport": "IAH",
+                            "arrival_time_local": "2027-01-08T19:43:00",
+                            "arrival_timezone": "America/Chicago",
+                            "arrival_time_utc": "2027-01-09T01:43:00Z",
+                            "duration_minutes": 189,
+                            "aircraft": "Airbus A321neo"
+                        }
+                    ]
+                },
+                "inbound": {
+                    "carrier": "Frontier Airlines",
+                    "duration_minutes": 169,
+                    "segments": [
+                        {
+                            "marketing_carrier_code": "F9",
+                            "flight_number": "3136",
+                            "operating_carrier_name": "Frontier",
+                            "departure_airport": "IAH",
+                            "departure_time_local": "2027-01-14T21:10:00",
+                            "departure_timezone": "America/Chicago",
+                            "departure_time_utc": "2027-01-15T03:10:00Z",
+                            "arrival_airport": "ORD",
+                            "arrival_time_local": "2027-01-14T23:59:00",
+                            "arrival_timezone": "America/Chicago",
+                            "arrival_time_utc": "2027-01-15T05:59:00Z",
+                            "duration_minutes": 169,
+                            "aircraft": "Airbus A321neo"
+                        }
+                    ]
+                },
+                "cabin_class": "economy",
+                "has_mixed_carriers": false,
+                "ignav_id": "e4240464c510aa95f86e6d33de6e12a5"
+            },
+            "home_airport": "ORD",
+            "destination_airport": "IAH",
+            "price": 217.96
+        },
+        "cruise_url": "https://www.royalcaribbean.com/checkout/summary?groupId=LB05GAL-2956042566&sailDate=2027-01-09&shipCode=LB&packageCode=LB05W648&destinationCode=CARIB&selectedCurrencyCode=USD&country=USA&cabinClassType=OUTSIDE&roomIndex=0&r0a=2&r0c=0&r0b=n&r0r=n&r0s=n&r0q=n&r0t=n&r0d=OUTSIDE&r0D=y&rgVisited=true&r0e=N&r0f=3N&r0L=n&r0J=n&r0g=BESTRATE&r0h=n&r0j=3542&r0w=3&r0B=03&r0x=FW&r0y=f4ae7388-5d7d-4cb2-8017-bb0b091f5876&r0C=y&r0E=%23F9EE49&r0m=y&r0A=1467.88&r0p=3",
+        "cost_per_night": 293.576
+    }
+]
